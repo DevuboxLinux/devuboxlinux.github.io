@@ -112,6 +112,31 @@
             background-color: var(--code-bg-light);
         }
 
+        .verification-item,
+        .verification-guide {
+            border: 1px solid var(--border-color-light);
+            border-radius: 0.5rem;
+        }
+
+        .verification-item summary {
+            cursor: pointer;
+            font-weight: 700;
+        }
+
+        .verification-item summary {
+            padding: 0.75rem 1rem;
+        }
+
+        .verification-item-content,
+        .verification-guide-content {
+            padding: 0 1rem 0.75rem;
+        }
+
+        .verification-code {
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
         /* Dark Mode Styles */
         [data-bs-theme="dark"] body {
             background: var(--body-bg-dark);
@@ -142,6 +167,11 @@
 
         [data-bs-theme="dark"] .checksum-box {
             background-color: var(--code-bg-dark);
+        }
+
+        [data-bs-theme="dark"] .verification-item,
+        [data-bs-theme="dark"] .verification-guide {
+            border-color: var(--border-color-dark);
         }
 
 
@@ -243,12 +273,21 @@
                                     <code>demo</code></p>
                                 <p class="mb-0"><strong>Default Root Password:</strong> <code>root</code></p>
                             </div>
-                            <a href="https://sourceforge.net/projects/devubox-mx-edition/files/Devubox-MX25.3-RC2/Standard/Devubox-MX25.3_Standard_RC2_x64.iso/download"
-                                class="btn btn-primary btn-lg w-100 my-2">Download 64-bit (x86_64) Standard ISO (4.2 GB)</a>
-                            <a href="https://sourceforge.net/projects/devubox-mx-edition/files/Devubox-MX25.3-RC2/Standard-AHS/Devubox-MX25.3_Standard-AHS_RC2_x64.iso/download"
-                                class="btn btn-primary btn-lg w-100 my-2">Download 64-bit (x86_64) Standard-AHS ISO (4.3 GB)</a>
-                            <a href="https://sourceforge.net/projects/devubox-mx-edition/files/Devubox-MX25.3-RC2/Pro/Devubox-MX25.3_Pro_RC2_x64.iso/download"
-                                class="btn btn-primary btn-lg w-100 my-2">Download 64-bit (x86_64) Pro ISO (9.6 GB)</a>
+                            <p class="fw-semibold mt-3 mb-1">Download 64-bit (x86_64) ISO:</p>
+                            <div class="row g-2 my-2">
+                                <div class="col-12 col-md-4">
+                                    <a href="https://sourceforge.net/projects/devubox-mx-edition/files/Devubox-MX25.3-RC2/Standard/Devubox-MX25.3_Standard_RC2_x64.iso/download"
+                                        class="btn btn-primary btn-lg w-100 h-100">Standard (4.2 GB)</a>
+                                </div>
+                                <div class="col-12 col-md-4">
+                                    <a href="https://sourceforge.net/projects/devubox-mx-edition/files/Devubox-MX25.3-RC2/Standard-AHS/Devubox-MX25.3_Standard-AHS_RC2_x64.iso/download"
+                                        class="btn btn-primary btn-lg w-100 h-100">Standard-AHS (4.3 GB)</a>
+                                </div>
+                                <div class="col-12 col-md-4">
+                                    <a href="https://sourceforge.net/projects/devubox-mx-edition/files/Devubox-MX25.3-RC2/Pro/Devubox-MX25.3_Pro_RC2_x64.iso/download"
+                                        class="btn btn-primary btn-lg w-100 h-100">Pro (9.6 GB)</a>
+                                </div>
+                            </div>
                             <a href="https://github.com/DevuboxLinux/build-iso-devubox/releases/tag/RC2"
                                 class="btn btn-info btn-lg w-100 my-2">Devubox-MX25.3-RC2 Changelog</a>
                             <a href="https://sourceforge.net/projects/devubox-mx-edition/files"
@@ -319,88 +358,110 @@
                 </div>
 
                 <!-- Checksum Verification Card -->
-                <div class="col-lg-6 d-flex align-items-stretch">
-                    <div class="card custom-card shadow-sm h-100">
+                <div class="col-lg-6 align-self-start">
+                    <div class="card custom-card shadow-sm">
                         <div class="card-body p-4">
-                            <h2 class="fw-bold text-center mb-4">Verify Your Download</h2>
-                            <h2 class="card-title h5">How to Verify the Checksum of the ISO</h2>
-                            <p>To ensure the integrity of the downloaded ISO, please use one of the methods below based
-                                on your operating system:</p>
-                            <div class="p-3 mb-3 rounded checksum-box">
-                                <p class="mb-1"><strong>File (Standard):</strong>
-                                    <code>Devubox-MX25.3_Standard_RC2_x64.iso</code>
-                                </p>
-                                <p class="mb-1"><strong>MD5 Checksum (Standard):</strong> <code
-                                        class="text-break">baeaf4b10a6572c96a694ebd955f02f8</code></p>
-                                <p class="mb-0"><strong>SHA256 Checksum (Standard):</strong> <code
-                                        class="text-break">ea668b7b9a0595d2bbd7d11100dbf197bf090f87707b0f710e4d53120129b14e</code>
-                                </p>
-                                <p class="mt-2 mb-0"><strong>SHA256 file (Standard):</strong> <a
-                                        href="https://sourceforge.net/projects/devubox-mx-edition/files/Devubox-MX25.3-RC2/Standard/Devubox-MX25.3_Standard_RC2_x64.iso.sha256/download"
-                                        target="_blank" rel="noopener noreferrer">Download .sha256</a></p>
-                                <p class="mt-2 mb-0"><strong>Signature (.sig) (Standard):</strong> <a
-                                        href="https://sourceforge.net/projects/devubox-mx-edition/files/Devubox-MX25.3-RC2/Standard/Devubox-MX25.3_Standard_RC2_x64.iso.sig/download"
-                                        target="_blank" rel="noopener noreferrer">Download .sig</a></p>
-                                <p class="mb-1"><strong>File (Standard-AHS):</strong>
-                                    <code>Devubox-MX25.3_Standard-AHS_RC2_x64.iso</code>
-                                </p>
-                                <p class="mb-1"><strong>MD5 Checksum (Standard-AHS):</strong> <code
-                                        class="text-break">f2355a8b20921f2e0f9c6f38b6986ca0</code></p>
-                                <p class="mb-0"><strong>SHA256 Checksum (Standard-AHS):</strong> <code
-                                        class="text-break">b0024ce19ac0393a817ca90ef974d48a8e44751c7c52e52c5a057f9291116a89</code>
-                                </p>
-                                <p class="mt-2 mb-0"><strong>SHA256 file (Standard-AHS):</strong> <a
-                                        href="https://sourceforge.net/projects/devubox-mx-edition/files/Devubox-MX25.3-RC2/Standard-AHS/Devubox-MX25.3_Standard-AHS_RC2_x64.iso.sha256/download"
-                                        target="_blank" rel="noopener noreferrer">Download .sha256</a></p>
-                                <p class="mt-2 mb-0"><strong>Signature (.sig) (Standard-AHS):</strong> <a
-                                        href="https://sourceforge.net/projects/devubox-mx-edition/files/Devubox-MX25.3-RC2/Standard-AHS/Devubox-MX25.3_Standard-AHS_RC2_x64.iso.sig/download"
-                                        target="_blank" rel="noopener noreferrer">Download .sig</a></p>
-                                <p class="mb-1"><strong>File (Pro):</strong>
-                                    <code>Devubox-MX25.3_Pro_RC2_x64.iso</code>
-                                </p>
-                                <p class="mb-1"><strong>MD5 Checksum (Pro):</strong> <code
-                                        class="text-break">db713e98bd83e8d6ec62615b28298f11</code></p>
-                                <p class="mb-0"><strong>SHA256 Checksum (Pro):</strong> <code
-                                        class="text-break">ee741f07ffee84048fd3f636ca30544f5089f6d400330c88fa116b174239485d</code>
-                                </p>
-                                <p class="mt-2 mb-0"><strong>SHA256 file (Pro):</strong> <a
-                                        href="https://sourceforge.net/projects/devubox-mx-edition/files/Devubox-MX25.3-RC2/Pro/Devubox-MX25.3_Pro_RC2_x64.iso.sha256/download"
-                                        target="_blank" rel="noopener noreferrer">Download .sha256</a></p>
-                                <p class="mt-2 mb-0"><strong>Signature (.sig) (Pro):</strong> <a
-                                        href="https://sourceforge.net/projects/devubox-mx-edition/files/Devubox-MX25.3-RC2/Pro/Devubox-MX25.3_Pro_RC2_x64.iso.sig/download"
-                                        target="_blank" rel="noopener noreferrer">Download .sig</a></p>
-                                <p class="mt-3 mb-0 fw-semibold">Public signing keys used to verify the corresponding
-                                    ISO images:</p>
-                                <div class="mt-3 small text-muted">
-                                    <p class="mb-1"><strong>Signing Key (Long Key ID):</strong>
-                                        <code>3FEF465AE7183F38</code></p>
-                                    <p class="mb-1"><strong>Key UID:</strong>
-                                        <code>Devubox-MX ISO Signing Key (Devubox-MX) &lt;bsodandwsod501@gmail.com&gt;</code>
-                                    </p>
-                                    <p class="mb-0"><strong>Fingerprint:</strong>
-                                        <code>DAFA27F7C8EECEACDC56805C3FEF465AE7183F38</code></p>
+                        <h2 class="fw-bold text-center mb-2">Verify Your Download</h2>
+                        <p class="text-muted text-center mb-3">Select your ISO to view its checksums and signature files.</p>
+
+                        <div class="d-grid gap-2">
+                            <details class="verification-item" name="iso-variant" open>
+                                <summary>Standard</summary>
+                                <div class="verification-item-content">
+                                    <p class="small mb-2"><strong>File:</strong><br>
+                                        <code class="text-break">Devubox-MX25.3_Standard_RC2_x64.iso</code></p>
+                                    <p class="small mb-2"><strong>MD5:</strong><br>
+                                        <code class="text-break">baeaf4b10a6572c96a694ebd955f02f8</code></p>
+                                    <p class="small mb-2"><strong>SHA256:</strong><br>
+                                        <code class="text-break">ea668b7b9a0595d2bbd7d11100dbf197bf090f87707b0f710e4d53120129b14e</code></p>
+                                    <a href="https://sourceforge.net/projects/devubox-mx-edition/files/Devubox-MX25.3-RC2/Standard/Devubox-MX25.3_Standard_RC2_x64.iso.sha256/download"
+                                        target="_blank" rel="noopener noreferrer">Download .sha256</a>
+                                    <span class="mx-1" aria-hidden="true">·</span>
+                                    <a href="https://sourceforge.net/projects/devubox-mx-edition/files/Devubox-MX25.3-RC2/Standard/Devubox-MX25.3_Standard_RC2_x64.iso.sig/download"
+                                        target="_blank" rel="noopener noreferrer">Download .sig</a>
                                 </div>
-                            </div>
-                            <h2 class="mt-3 h6"><strong>MD5 Check (Linux):</strong></h6>
-                            <pre class="p-2 rounded"><code>md5sum ISONAME.iso</code></pre>
-                            <h2 class="mt-3 h6"><strong>MD5 Check (Windows):</strong></h6>
-                            <pre
-                                class="p-2 rounded"><code>certutil -hashfile ISONAME.iso MD5</code></pre>
-                            <h2 class="mt-3 h6"><strong>SHA256 Check (Linux):</strong></h6>
-                            <pre class="p-2 rounded"><code>sha256sum ISONAME.iso</code></pre>
-                            <h2 class="mt-3 h6"><strong>SHA256 Check (Windows):</strong></h6>
-                            <pre
-                                class="p-2 rounded"><code>certutil -hashfile ISONAME.iso SHA256</code></pre>
-                            <h2 class="mt-3 h6"><strong>Verify ISO Signature (Linux Only):</strong></h6>
-                            <p>To verify the integrity of the ISO, you can use the following GPG commands:</p>
-                            <pre
-                                class="p-2 rounded"><code>gpg --no-default-keyring --keyring gnupg-ring:trustedkeys.gpg --keyserver keyserver.ubuntu.com --recv-keys 3FEF465AE7183F38</code></pre>
-                            <p>Then, run GnuPG’s signature verification tool:</p>
-                            <pre
-                                class="p-2 rounded"><code>gpgv --keyring trustedkeys.gpg ISONAME.iso.sig ISONAME.iso</code></pre>
-                            <p>If it says "Good signature", it means the ISO hasn't been tampered with or corrupted.</p>
+                            </details>
+
+                            <details class="verification-item" name="iso-variant">
+                                <summary>Standard-AHS</summary>
+                                <div class="verification-item-content">
+                                    <p class="small mb-2"><strong>File:</strong><br>
+                                        <code class="text-break">Devubox-MX25.3_Standard-AHS_RC2_x64.iso</code></p>
+                                    <p class="small mb-2"><strong>MD5:</strong><br>
+                                        <code class="text-break">f2355a8b20921f2e0f9c6f38b6986ca0</code></p>
+                                    <p class="small mb-2"><strong>SHA256:</strong><br>
+                                        <code class="text-break">b0024ce19ac0393a817ca90ef974d48a8e44751c7c52e52c5a057f9291116a89</code></p>
+                                    <a href="https://sourceforge.net/projects/devubox-mx-edition/files/Devubox-MX25.3-RC2/Standard-AHS/Devubox-MX25.3_Standard-AHS_RC2_x64.iso.sha256/download"
+                                        target="_blank" rel="noopener noreferrer">Download .sha256</a>
+                                    <span class="mx-1" aria-hidden="true">·</span>
+                                    <a href="https://sourceforge.net/projects/devubox-mx-edition/files/Devubox-MX25.3-RC2/Standard-AHS/Devubox-MX25.3_Standard-AHS_RC2_x64.iso.sig/download"
+                                        target="_blank" rel="noopener noreferrer">Download .sig</a>
+                                </div>
+                            </details>
+
+                            <details class="verification-item" name="iso-variant">
+                                <summary>Pro</summary>
+                                <div class="verification-item-content">
+                                    <p class="small mb-2"><strong>File:</strong><br>
+                                        <code class="text-break">Devubox-MX25.3_Pro_RC2_x64.iso</code></p>
+                                    <p class="small mb-2"><strong>MD5:</strong><br>
+                                        <code class="text-break">db713e98bd83e8d6ec62615b28298f11</code></p>
+                                    <p class="small mb-2"><strong>SHA256:</strong><br>
+                                        <code class="text-break">ee741f07ffee84048fd3f636ca30544f5089f6d400330c88fa116b174239485d</code></p>
+                                    <a href="https://sourceforge.net/projects/devubox-mx-edition/files/Devubox-MX25.3-RC2/Pro/Devubox-MX25.3_Pro_RC2_x64.iso.sha256/download"
+                                        target="_blank" rel="noopener noreferrer">Download .sha256</a>
+                                    <span class="mx-1" aria-hidden="true">·</span>
+                                    <a href="https://sourceforge.net/projects/devubox-mx-edition/files/Devubox-MX25.3-RC2/Pro/Devubox-MX25.3_Pro_RC2_x64.iso.sig/download"
+                                        target="_blank" rel="noopener noreferrer">Download .sig</a>
+                                </div>
+                            </details>
+                        </div>
+
+                        <div class="d-grid gap-2 mt-2">
+                            <section class="verification-guide">
+                                <h3 class="h6 fw-bold p-3 mb-0">Checksum commands</h3>
+                                <div class="verification-guide-content">
+                                    <p class="small">Replace <code>ISONAME</code> with your downloaded ISO's filename without the <code>.iso</code> extension.</p>
+                                    <div class="row g-2">
+                                        <div class="col-sm-6">
+                                            <p class="small fw-semibold mb-1">MD5 (Linux)</p>
+                                            <pre class="verification-code p-2 rounded mb-2"><code>md5sum ISONAME.iso</code></pre>
+                                        </div>
+                                        <div class="col-sm-6">
+                                            <p class="small fw-semibold mb-1">MD5 (Windows)</p>
+                                            <pre class="verification-code p-2 rounded mb-2"><code>certutil -hashfile ISONAME.iso MD5</code></pre>
+                                        </div>
+                                        <div class="col-sm-6">
+                                            <p class="small fw-semibold mb-1">SHA256 (Linux)</p>
+                                            <pre class="verification-code p-2 rounded mb-2"><code>sha256sum ISONAME.iso</code></pre>
+                                        </div>
+                                        <div class="col-sm-6">
+                                            <p class="small fw-semibold mb-1">SHA256 (Windows)</p>
+                                            <pre class="verification-code p-2 rounded mb-0"><code>certutil -hashfile ISONAME.iso SHA256</code></pre>
+                                        </div>
+                                    </div>
+                                </div>
+                            </section>
+
+                            <section class="verification-guide">
+                                <h3 class="h6 fw-bold p-3 mb-0">Verify ISO signature (Linux)</h3>
+                                <div class="verification-guide-content">
+                                    <p class="small">Replace <code>ISONAME</code> with your downloaded ISO's filename without the <code>.iso</code> extension.</p>
+                                    <p class="small fw-semibold mb-1">Public signing key</p>
+                                    <ul class="small text-muted ps-3">
+                                        <li>Key ID: <code>3FEF465AE7183F38</code></li>
+                                        <li>UID: <code class="text-break">Devubox-MX ISO Signing Key (Devubox-MX) &lt;bsodandwsod501@gmail.com&gt;</code></li>
+                                        <li>Fingerprint: <code class="text-break">DAFA27F7C8EECEACDC56805C3FEF465AE7183F38</code></li>
+                                    </ul>
+                                    <p class="small mb-1">Import the key, then verify the downloaded ISO:</p>
+                                    <pre class="verification-code p-2 rounded mb-2"><code>gpg --no-default-keyring --keyring gnupg-ring:trustedkeys.gpg --keyserver keyserver.ubuntu.com --recv-keys 3FEF465AE7183F38</code></pre>
+                                    <pre class="verification-code p-2 rounded mb-2"><code>gpgv --keyring trustedkeys.gpg ISONAME.iso.sig ISONAME.iso</code></pre>
+                                    <p class="small mb-0">A “Good signature” message confirms the ISO matches the signature.</p>
+                                </div>
+                            </section>
                         </div>
                     </div>
+                </div>
                 </div>
 
                 <!-- How to Make a Live USB Card -->
